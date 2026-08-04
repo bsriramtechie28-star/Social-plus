@@ -73,8 +73,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
-            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/bsriramtechie28-star/social-plus:${{ github.sha }}
+            ghcr.io/bsriramtechie28-star/social-plus:latest
 
   deploy:
     needs: build-and-push
