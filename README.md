@@ -8,7 +8,7 @@ Social Plus includes a FastAPI backend, a Next.js frontend, PostgreSQL database 
 
 ## Tech Stack
 
-- Backend: FastAPI, SQLAlchemy, Pydantic, Alembic
+- Backend: FastAPI, Python, SQLAlchemy, Pydantic, Alembic
 - Database: PostgreSQL
 - Frontend: Next.js, React, TypeScript, Tailwind CSS
 - Auth: JWT access and refresh tokens
