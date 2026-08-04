@@ -20,9 +20,6 @@ from .services.product_catalog import ensure_default_products
 
 app = FastAPI(title="Social Plus API", version="1.0.0")
 
-# Auto-create all database tables on startup
-Base.metadata.create_all(bind=engine)
-
 # Rate limiting
 limiter = Limiter(key_func=get_remote_address)
 app.state.limiter = limiter
@@ -70,6 +67,8 @@ logger.info(f"Application started in {settings.environment} mode")
 
 @app.on_event("startup")
 def startup_event():
+    Base.metadata.create_all(bind=engine)
+
     try:
         search_service.setup_indexes()
         db = SessionLocal()
