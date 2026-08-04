@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+.venv*/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+*.tsbuildinfo
+
+# Logs and local runtime data
+*.log
+tmp/
+uploads/
+cover_*_log.txt
+
+# Local datasets and database snapshots
+Data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Large generated/public media. Rehost, compress, or regenerate these for deployment.
+frontend/public/generated/
+frontend/public/videos/*.mp4
+frontend/public/videos/*.mov
+frontend/public/videos/*.webm
+frontend/public/models/*.zip
+
+# Editor / assistant local state
+.vscode/
+.claude/
+.continue/
+.codex-video-frames/
+settings.json
+
+# OS files
+.DS_Store
+Thumbs.db

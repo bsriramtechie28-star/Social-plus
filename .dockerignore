@@ -1,0 +1,17 @@
+__pycache__
+*.pyc
+venv/
+.venv/
+.env
+Dockerfile
+.dockerignore
+.pytest_cache
+Procfile
+nginx
+gunicorn.service
+.git
+node_modules
+.next
+frontend/node_modules
+frontend/.next
+uploads

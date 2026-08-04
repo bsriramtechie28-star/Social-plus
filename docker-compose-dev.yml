@@ -1,0 +1,112 @@
+services:
+  api:
+    build: .
+    ports:
+      - 8000:8000
+    volumes:
+      - ./:/app
+      - ./uploads:/app/uploads
+    env_file:
+      - ./.env
+    environment:
+      - DATABASE_HOSTNAME=postgres
+      - MEILI_URL=http://meilisearch:7700
+      - MEILI_MASTER_KEY=meili-dev-master-key
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - OLLAMA_URL=http://host.docker.internal:11434
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - postgres
+      - meilisearch
+      - qdrant
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - 3000:3000
+    volumes:
+      - frontend_next_cache:/app/.next
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+          initial_sync: true
+        - action: sync
+          path: ./frontend/public
+          target: /app/public
+          initial_sync: true
+        - action: sync
+          path: ./frontend/next-env.d.ts
+          target: /app/next-env.d.ts
+          initial_sync: true
+        - action: sync+restart
+          path: ./frontend/next.config.ts
+          target: /app/next.config.ts
+          initial_sync: true
+        - action: sync+restart
+          path: ./frontend/postcss.config.mjs
+          target: /app/postcss.config.mjs
+          initial_sync: true
+        - action: sync+restart
+          path: ./frontend/tsconfig.json
+          target: /app/tsconfig.json
+          initial_sync: true
+        - action: sync+restart
+          path: ./frontend/.env.local
+          target: /app/.env.local
+          initial_sync: true
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/package-lock.json
+        - action: rebuild
+          path: ./frontend/Dockerfile.dev
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - SERVER_API_URL=http://api:8000
+      - NODE_OPTIONS=--max-old-space-size=4096
+      - NEXT_TELEMETRY_DISABLED=1
+      - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY:-}
+      - NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=${NEXT_PUBLIC_GOOGLE_MAPS_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    depends_on:
+      - api
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.6
+    ports:
+      - 7700:7700
+    environment:
+      - MEILI_MASTER_KEY=meili-dev-master-key
+      - MEILI_ENV=development
+    volumes:
+      - meilisearch-data:/meili_data
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=123456789
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres-db:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - 6333:6333
+      - 6334:6334
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+volumes:
+  postgres-db:
+  frontend_next_cache:
+  meilisearch-data:
+  qdrant-data:
